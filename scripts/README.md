@@ -25,6 +25,9 @@ Current files:
 - `plot_phase3_eta_z_scan.py`: Phase 3f eta-z scan figure.
 - `run_prb2023_multihop_checks.py`: Phase PRB-1 validation for the PRB 2023
   Table I multihop Hamiltonian.
+- `run_prb2023_multihop_sensitivity.py`: Phase PRB-2 local sensitivity scan
+  around the PRB 2023 Table I multihop anchor.
+- `plot_prb2023_multihop_sensitivity.py`: Phase PRB-2 sensitivity figure.
 
 Planned next files:
 
