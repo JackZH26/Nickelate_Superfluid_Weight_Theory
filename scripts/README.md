@@ -31,6 +31,8 @@ Current files:
 - `run_prb2023_multihop_robustness.py`: Phase PRB-3 `nk`, offset, `q`, and
   `Delta0` robustness tests for the PRB 2023 multihop anchor.
 - `plot_prb2023_multihop_robustness.py`: Phase PRB-3 robustness figure.
+- `plot_prb2023_multihop_remote_split.py`: supplemental split of the PRB-2
+  remote group into in-plane remote and subleading interlayer terms.
 
 Planned next files:
 

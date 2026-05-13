@@ -77,6 +77,32 @@ SENSITIVITY_GROUPS = [
         ],
         "policy": "multiply selected remote/subleading hoppings by 1 + perturbation_fraction",
     },
+    {
+        "id": "inplane_remote_hoppings",
+        "label": "in-plane remote hoppings",
+        "mode": "scale_keys",
+        "keys": [
+            "t2_xx",
+            "t3_xx",
+            "t2_zz",
+            "t3_zz",
+            "t3_xz_abs",
+        ],
+        "policy": "multiply selected in-plane remote hoppings by 1 + perturbation_fraction",
+    },
+    {
+        "id": "interlayer_remote_hoppings",
+        "label": "subleading interlayer hoppings",
+        "mode": "scale_keys",
+        "keys": [
+            "t0z_xx",
+            "t1z_xx",
+            "t1z_zz",
+            "t0z_xz",
+            "t1z_xz_abs",
+        ],
+        "policy": "multiply subleading interlayer hoppings by 1 + perturbation_fraction; dominant t0z_zz is excluded",
+    },
 ]
 
 
