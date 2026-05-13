@@ -4,7 +4,8 @@ Future implementation files should live here.
 
 Current files:
 
-- `nickelate_sw_model.py`: Hamiltonian, derivatives, BdG, current split.
+- `nickelate_sw_model.py`: nearest-neighbor and PRB 2023 multihop Hamiltonians,
+  derivatives, BdG, current split.
 - `run_single_point.py`: smoke-test calculation.
 - `run_phase2_qc.py`: k-mesh, gauge, decoupled-limit, and one-band BCS validation.
 - `plot_qc_kmesh.py`: Phase 2 k-mesh convergence plot.
@@ -22,6 +23,8 @@ Current files:
 - `plot_phase3_epsilon_tperp_heatmap.py`: Phase 3e heat-map figure.
 - `run_phase3_eta_z_scan.py`: Phase 3f orbital-selective gap-amplitude scan.
 - `plot_phase3_eta_z_scan.py`: Phase 3f eta-z scan figure.
+- `run_prb2023_multihop_checks.py`: Phase PRB-1 validation for the PRB 2023
+  Table I multihop Hamiltonian.
 
 Planned next files:
 

@@ -1,0 +1,12 @@
+check_id,metric,value,tolerance,passed,notes
+hermiticity,max_abs_H_minus_Hdagger,0.0,1e-12,True,Random-k Hermiticity.
+time_reversal_even_spectrum,max_abs_eig_Ek_minus_EminusK,0.0,1e-12,True,Real even-cosine model spectrum.
+velocity_finite_difference,max_abs_analytic_minus_fd,1.5491673499568037e-09,1e-08,True,Central difference step 1e-6.
+curvature_finite_difference,max_abs_analytic_minus_fd,5.504135447420566e-07,1e-06,True,Central difference step 1e-4.
+xz_gauge_flip_matrix,max_abs_GHG_minus_Hflip,0.0,1e-12,True,Orbital z -> -z gauge check.
+xz_gauge_flip_spectrum,max_abs_eigs_GHG_minus_Hflip,0.0,1e-12,True,Spectrum is invariant under the sign convention flip.
+nn_reduction,max_abs_multihop_reduced_minus_nn,1.7763568394002505e-15,1e-12,True,Remote terms zeroed and mapped to nearest-neighbor family.
+chemical_potential,actual_minus_target_filling,-2.8662661133438405e-09,1e-07,True,"kmesh=24, mu=10.1266840319, target=1.500000"
+phase_twist_smoke,Dxx_phase_twist,0.18747946983310726,nan,True,"kmesh=24, q=0.005, mirror_s_pm, Delta0=0.01"
+phase_twist_smoke,Dyy_phase_twist,0.18747946983310726,nan,True,"kmesh=24, q=0.005, mirror_s_pm, Delta0=0.01"
+phase_twist_xy_symmetry,abs_Dxx_minus_Dyy,0.0,1e-08,True,Tetragonal Table I implementation should be x-y symmetric.

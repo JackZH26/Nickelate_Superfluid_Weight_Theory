@@ -2,7 +2,7 @@
 """Bilayer nickelate tight-binding BdG superfluid-weight prototype.
 
 Phase 1 scope:
-- nearest-neighbor bilayer two-orbital Hamiltonian;
+- nearest-neighbor and PRB 2023 Table I bilayer two-orbital Hamiltonians;
 - chemical-potential solve for target filling;
 - band-basis intra/inter current split;
 - zero-temperature BdG Kubo kernel with transparent channel sums.
@@ -73,8 +73,39 @@ def shifted_kmesh(n: int, offset_x: float = 0.5, offset_y: float = 0.5) -> List[
 def _require_nn(ps: ParameterSet) -> None:
     if ps.hamiltonian_family != "nearest_neighbor_bilayer":
         raise ValueError(
-            f"Phase 1 supports nearest_neighbor_bilayer only, got {ps.hamiltonian_family}"
+            f"Expected nearest_neighbor_bilayer, got {ps.hamiltonian_family}"
         )
+
+
+def _require_multihop_tableI(ps: ParameterSet) -> None:
+    if ps.hamiltonian_family != "multihop_bilayer_tableI":
+        raise ValueError(
+            f"Expected multihop_bilayer_tableI, got {ps.hamiltonian_family}"
+        )
+
+
+def h0(ps: ParameterSet, kx: float, ky: float, mu: float = 0.0) -> Array:
+    if ps.hamiltonian_family == "nearest_neighbor_bilayer":
+        return h0_nn(ps, kx, ky, mu)
+    if ps.hamiltonian_family == "multihop_bilayer_tableI":
+        return h0_multihop_tableI(ps, kx, ky, mu)
+    raise ValueError(f"Unsupported Hamiltonian family: {ps.hamiltonian_family}")
+
+
+def velocity(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
+    if ps.hamiltonian_family == "nearest_neighbor_bilayer":
+        return velocity_nn(ps, kx, ky, axis)
+    if ps.hamiltonian_family == "multihop_bilayer_tableI":
+        return velocity_multihop_tableI(ps, kx, ky, axis)
+    raise ValueError(f"Unsupported Hamiltonian family: {ps.hamiltonian_family}")
+
+
+def curvature(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
+    if ps.hamiltonian_family == "nearest_neighbor_bilayer":
+        return curvature_nn(ps, kx, ky, axis)
+    if ps.hamiltonian_family == "multihop_bilayer_tableI":
+        return curvature_multihop_tableI(ps, kx, ky, axis)
+    raise ValueError(f"Unsupported Hamiltonian family: {ps.hamiltonian_family}")
 
 
 def h0_nn(ps: ParameterSet, kx: float, ky: float, mu: float = 0.0) -> Array:
@@ -105,6 +136,50 @@ def h0_nn(ps: ParameterSet, kx: float, ky: float, mu: float = 0.0) -> Array:
     return h
 
 
+def h0_multihop_tableI(ps: ParameterSet, kx: float, ky: float, mu: float = 0.0) -> Array:
+    """PRB 2023 Table I multihop Hamiltonian in basis x1,z1,x2,z2."""
+    _require_multihop_tableI(ps)
+    p = ps.tb
+    cx, cy = np.cos(kx), np.cos(ky)
+    c2x, c2y = np.cos(2.0 * kx), np.cos(2.0 * ky)
+
+    h_xx = (
+        p["onsite_x"]
+        + 2.0 * p["t1_xx"] * (cx + cy)
+        + 4.0 * p.get("t2_xx", 0.0) * cx * cy
+        + 2.0 * p.get("t3_xx", 0.0) * (c2x + c2y)
+        - mu
+    )
+    h_zz = (
+        p["onsite_z"]
+        + 2.0 * p["t1_zz"] * (cx + cy)
+        + 4.0 * p.get("t2_zz", 0.0) * cx * cy
+        + 2.0 * p.get("t3_zz", 0.0) * (c2x + c2y)
+        - mu
+    )
+    h_xz = (
+        2.0 * p.get("t1_xz_abs", 0.0) * (cx - cy)
+        + 2.0 * p.get("t3_xz_abs", 0.0) * (c2x - c2y)
+    )
+
+    inter_xx = p.get("t0z_xx", 0.0) + 2.0 * p.get("t1z_xx", 0.0) * (cx + cy)
+    inter_zz = p.get("t0z_zz", 0.0) + 2.0 * p.get("t1z_zz", 0.0) * (cx + cy)
+    inter_xz = (
+        p.get("t0z_xz", 0.0)
+        + 2.0 * p.get("t1z_xz_abs", 0.0) * (cx - cy)
+    )
+
+    return np.array(
+        [
+            [h_xx, h_xz, inter_xx, inter_xz],
+            [h_xz, h_zz, inter_xz, inter_zz],
+            [inter_xx, inter_xz, h_xx, h_xz],
+            [inter_xz, inter_zz, h_xz, h_zz],
+        ],
+        dtype=float,
+    )
+
+
 def velocity_nn(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
     _require_nn(ps)
     p = ps.tb
@@ -126,6 +201,63 @@ def velocity_nn(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
             [d_xz, d_zz, 0.0, 0.0],
             [0.0, 0.0, d_xx, d_xz],
             [0.0, 0.0, d_xz, d_zz],
+        ],
+        dtype=float,
+    )
+
+
+def velocity_multihop_tableI(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
+    _require_multihop_tableI(ps)
+    p = ps.tb
+    sx, sy = np.sin(kx), np.sin(ky)
+    cx, cy = np.cos(kx), np.cos(ky)
+    s2x, s2y = np.sin(2.0 * kx), np.sin(2.0 * ky)
+
+    if axis == "x":
+        d_xx = (
+            -2.0 * p["t1_xx"] * sx
+            - 4.0 * p.get("t2_xx", 0.0) * sx * cy
+            - 4.0 * p.get("t3_xx", 0.0) * s2x
+        )
+        d_zz = (
+            -2.0 * p["t1_zz"] * sx
+            - 4.0 * p.get("t2_zz", 0.0) * sx * cy
+            - 4.0 * p.get("t3_zz", 0.0) * s2x
+        )
+        d_xz = (
+            -2.0 * p.get("t1_xz_abs", 0.0) * sx
+            - 4.0 * p.get("t3_xz_abs", 0.0) * s2x
+        )
+        d_inter_xx = -2.0 * p.get("t1z_xx", 0.0) * sx
+        d_inter_zz = -2.0 * p.get("t1z_zz", 0.0) * sx
+        d_inter_xz = -2.0 * p.get("t1z_xz_abs", 0.0) * sx
+    elif axis == "y":
+        d_xx = (
+            -2.0 * p["t1_xx"] * sy
+            - 4.0 * p.get("t2_xx", 0.0) * cx * sy
+            - 4.0 * p.get("t3_xx", 0.0) * s2y
+        )
+        d_zz = (
+            -2.0 * p["t1_zz"] * sy
+            - 4.0 * p.get("t2_zz", 0.0) * cx * sy
+            - 4.0 * p.get("t3_zz", 0.0) * s2y
+        )
+        d_xz = (
+            2.0 * p.get("t1_xz_abs", 0.0) * sy
+            + 4.0 * p.get("t3_xz_abs", 0.0) * s2y
+        )
+        d_inter_xx = -2.0 * p.get("t1z_xx", 0.0) * sy
+        d_inter_zz = -2.0 * p.get("t1z_zz", 0.0) * sy
+        d_inter_xz = 2.0 * p.get("t1z_xz_abs", 0.0) * sy
+    else:
+        raise ValueError(f"axis must be x or y, got {axis}")
+
+    return np.array(
+        [
+            [d_xx, d_xz, d_inter_xx, d_inter_xz],
+            [d_xz, d_zz, d_inter_xz, d_inter_zz],
+            [d_inter_xx, d_inter_xz, d_xx, d_xz],
+            [d_inter_xz, d_inter_zz, d_xz, d_zz],
         ],
         dtype=float,
     )
@@ -157,6 +289,62 @@ def curvature_nn(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
     )
 
 
+def curvature_multihop_tableI(ps: ParameterSet, kx: float, ky: float, axis: str) -> Array:
+    _require_multihop_tableI(ps)
+    p = ps.tb
+    cx, cy = np.cos(kx), np.cos(ky)
+    c2x, c2y = np.cos(2.0 * kx), np.cos(2.0 * ky)
+
+    if axis == "x":
+        d2_xx = (
+            -2.0 * p["t1_xx"] * cx
+            - 4.0 * p.get("t2_xx", 0.0) * cx * cy
+            - 8.0 * p.get("t3_xx", 0.0) * c2x
+        )
+        d2_zz = (
+            -2.0 * p["t1_zz"] * cx
+            - 4.0 * p.get("t2_zz", 0.0) * cx * cy
+            - 8.0 * p.get("t3_zz", 0.0) * c2x
+        )
+        d2_xz = (
+            -2.0 * p.get("t1_xz_abs", 0.0) * cx
+            - 8.0 * p.get("t3_xz_abs", 0.0) * c2x
+        )
+        d2_inter_xx = -2.0 * p.get("t1z_xx", 0.0) * cx
+        d2_inter_zz = -2.0 * p.get("t1z_zz", 0.0) * cx
+        d2_inter_xz = -2.0 * p.get("t1z_xz_abs", 0.0) * cx
+    elif axis == "y":
+        d2_xx = (
+            -2.0 * p["t1_xx"] * cy
+            - 4.0 * p.get("t2_xx", 0.0) * cx * cy
+            - 8.0 * p.get("t3_xx", 0.0) * c2y
+        )
+        d2_zz = (
+            -2.0 * p["t1_zz"] * cy
+            - 4.0 * p.get("t2_zz", 0.0) * cx * cy
+            - 8.0 * p.get("t3_zz", 0.0) * c2y
+        )
+        d2_xz = (
+            2.0 * p.get("t1_xz_abs", 0.0) * cy
+            + 8.0 * p.get("t3_xz_abs", 0.0) * c2y
+        )
+        d2_inter_xx = -2.0 * p.get("t1z_xx", 0.0) * cy
+        d2_inter_zz = -2.0 * p.get("t1z_zz", 0.0) * cy
+        d2_inter_xz = 2.0 * p.get("t1z_xz_abs", 0.0) * cy
+    else:
+        raise ValueError(f"axis must be x or y, got {axis}")
+
+    return np.array(
+        [
+            [d2_xx, d2_xz, d2_inter_xx, d2_inter_xz],
+            [d2_xz, d2_zz, d2_inter_xz, d2_inter_zz],
+            [d2_inter_xx, d2_inter_xz, d2_xx, d2_xz],
+            [d2_inter_xz, d2_inter_zz, d2_xz, d2_zz],
+        ],
+        dtype=float,
+    )
+
+
 def fermi(x: Array, smearing: float) -> Array:
     z = np.clip(x / smearing, -80.0, 80.0)
     return 1.0 / (np.exp(z) + 1.0)
@@ -171,7 +359,7 @@ def filling_per_site(ps: ParameterSet, mu: float, kmesh: Iterable[Tuple[float, f
     occ = 0.0
     count = 0
     for kx, ky in kmesh:
-        evals = np.linalg.eigvalsh(h0_nn(ps, kx, ky, mu=0.0))
+        evals = np.linalg.eigvalsh(h0(ps, kx, ky, mu=0.0))
         occ += float(np.sum(fermi(evals - mu, smearing)))
         count += 1
     return occ / count
@@ -188,7 +376,7 @@ def solve_mu(
     kpoints = list(kmesh)
     all_eigs = []
     for kx, ky in kpoints:
-        all_eigs.extend(np.linalg.eigvalsh(h0_nn(ps, kx, ky, mu=0.0)))
+        all_eigs.extend(np.linalg.eigvalsh(h0(ps, kx, ky, mu=0.0)))
     lo = min(all_eigs) - 5.0
     hi = max(all_eigs) + 5.0
     for _ in range(max_iter):
@@ -225,10 +413,10 @@ def pairing_orbital(
 
 
 def band_objects(ps: ParameterSet, kx: float, ky: float, mu: float, axis: str) -> Dict[str, Array]:
-    h = h0_nn(ps, kx, ky, mu=mu)
+    h = h0(ps, kx, ky, mu=mu)
     eps, u = np.linalg.eigh(h)
-    v = velocity_nn(ps, kx, ky, axis)
-    kcurv = curvature_nn(ps, kx, ky, axis)
+    v = velocity(ps, kx, ky, axis)
+    kcurv = curvature(ps, kx, ky, axis)
     v_band = u.conj().T @ v @ u
     k_band = u.conj().T @ kcurv @ u
     v_intra = np.diag(np.diag(v_band))
@@ -471,11 +659,11 @@ def bdg_orbital_phase_twist(
     """
     shift = 0.5 * phase_gradient
     if axis == "x":
-        h_e = h0_nn(ps, kx + shift, ky, mu=mu)
-        h_h = h0_nn(ps, -kx + shift, -ky, mu=mu)
+        h_e = h0(ps, kx + shift, ky, mu=mu)
+        h_h = h0(ps, -kx + shift, -ky, mu=mu)
     elif axis == "y":
-        h_e = h0_nn(ps, kx, ky + shift, mu=mu)
-        h_h = h0_nn(ps, -kx, -ky + shift, mu=mu)
+        h_e = h0(ps, kx, ky + shift, mu=mu)
+        h_h = h0(ps, -kx, -ky + shift, mu=mu)
     else:
         raise ValueError(f"axis must be x or y, got {axis}")
     delta = pairing_orbital(channel, kx, ky, delta0, eta_z)
@@ -535,19 +723,31 @@ def phase_twist_stiffness(
     }
 
 
+def interlayer_z_splitting_proxy(ps: ParameterSet, kx: float, ky: float) -> float:
+    if ps.hamiltonian_family == "nearest_neighbor_bilayer":
+        return abs(2.0 * ps.tb.get("t_zz_interlayer", 0.0))
+    if ps.hamiltonian_family == "multihop_bilayer_tableI":
+        p = ps.tb
+        amp = p.get("t0z_zz", 0.0) + 2.0 * p.get("t1z_zz", 0.0) * (
+            np.cos(kx) + np.cos(ky)
+        )
+        return abs(2.0 * amp)
+    raise ValueError(f"Unsupported Hamiltonian family: {ps.hamiltonian_family}")
+
+
 def normal_state_diagnostics(ps: ParameterSet, kmesh_n: int, mu: float) -> Dict[str, float]:
     kpoints = centered_kmesh(kmesh_n)
     weights = []
     splittings = []
     bandwidth_vals = []
     for kx, ky in kpoints:
-        h = h0_nn(ps, kx, ky, mu=mu)
+        h = h0(ps, kx, ky, mu=mu)
         evals, u = np.linalg.eigh(h)
         near = np.argsort(np.abs(evals))[:2]
         weights.extend([float(abs(u[1, idx]) ** 2 + abs(u[3, idx]) ** 2) for idx in near])
         bandwidth_vals.extend([float(evals[idx]) for idx in near])
         # Mirror splitting proxy from z-sector bonding/antibonding separation.
-        splittings.append(abs(2.0 * ps.tb.get("t_zz_interlayer", 0.0)))
+        splittings.append(interlayer_z_splitting_proxy(ps, kx, ky))
     if bandwidth_vals:
         bandwidth = max(bandwidth_vals) - min(bandwidth_vals)
     else:
