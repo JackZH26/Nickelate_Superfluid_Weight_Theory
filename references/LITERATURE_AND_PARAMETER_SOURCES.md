@@ -3,11 +3,16 @@
 **Created:** 2026-05-12  
 **Purpose:** identify the source papers and local files for the lightweight superfluid-weight theory project.
 
+**Audit note, 2026-05-13:** this note was migrated from the parent research
+folder. Paths below now refer to the standalone repository. Full-text files
+and source archives are local working material under `private_literature/` and
+are intentionally excluded from git.
+
 ## 1. Method Source
 
 | Source | Role | Local files |
 |---|---|---|
-| arXiv:2604.05994, *Band-basis decomposition of superfluid weight in magic-angle twisted bilayer graphene* | Method template for `D_s,conv`, `D_s,geom`, `D_s,cross` via band-basis current splitting | `archive_sources/arxiv_2604_05994/2604.05994.pdf`; `archive_sources/arxiv_2604_05994/source/MATBG_superfluid_weight_PRB.tex`; `notes/method_transfer/ARXIV_2604_05994_SUPERFLUID_WEIGHT_METHOD_TRANSFER_TO_NICKELATES.md` |
+| arXiv:2604.05994, *Band-basis decomposition of superfluid weight in magic-angle twisted bilayer graphene* | Method template for band-basis current splitting; after Phase 2b this is diagnostic rather than the primary total-stiffness convention | `private_literature/arxiv_2604_05994/2604.05994.pdf`; `private_literature/arxiv_2604_05994/source/MATBG_superfluid_weight_PRB.tex`; `docs/method_transfer/ARXIV_2604_05994_SUPERFLUID_WEIGHT_METHOD_TRANSFER_TO_NICKELATES.md` |
 
 Key transfer rule:
 
@@ -27,15 +32,14 @@ Use the band-basis intra/inter current split, but adapt the response formula to 
 
 Local tables:
 
-- `working_data/jperp_theory_mining/jperp_source_queue.csv`
-- `working_data/jperp_theory_mining/jperp_extracted_values.csv`
-- `notes/PHASE4_JPERP_THEORY_MINING_SUMMARY.md`
+- `data_literature/jperp_theory_mining/jperp_source_queue.csv`
+- `data_literature/jperp_theory_mining/jperp_extracted_values.csv`
 
 ## 3. Experimental / Spectroscopic Motivation Sources
 
 | Local record | Use |
 |---|---|
-| `archive_sources/DAILY_2026-04-17_Zhang_Nickelate_Interlayer.md` | Motivates interlayer `d_z2-p_z-d_z2` coherence as a superconductivity-enabling channel. |
+| parent-project daily note, 2026-04-17, Zhang nickelate interlayer item | Motivates interlayer `d_z2-p_z-d_z2` coherence as a superconductivity-enabling channel. |
 | `sclib_nickelate_paper_metadata_raw.csv` record for arXiv:2604.14701 | Reports interlayer hybridization enabling superconductivity in bilayer nickelate films. |
 | `sclib_nickelate_paper_metadata_raw.csv` record for arXiv:2604.08430 | Reports 3D electronic structure and finite `d_z2`-derived dispersion in superconducting bilayer films. |
 
@@ -60,8 +64,8 @@ Created files:
 
 Additional local source archive:
 
-- `../../archive_sources/npj_2026_interlayer_pairing/s41535-026-00849-9.pdf`
-- `../../archive_sources/prb_2023_two_orbital_tb/PhysRevB.108.214522.pdf`
+- `private_literature/npj_2026_interlayer_pairing/s41535-026-00849-9.pdf`
+- `private_literature/prb_2023_two_orbital_tb/PhysRevB.108.214522.pdf`
 
 Minimum columns for `parameter_ledger_v1.csv`:
 
@@ -94,7 +98,7 @@ Minimum model parameter sets:
 
 For the future manuscript:
 
-- cite arXiv:2604.05994 for the decomposition method;
+- cite arXiv:2604.05994 for the band-basis current-splitting method;
 - cite the selected bilayer nickelate model papers for Hamiltonian and parameter choices;
 - cite film spectroscopy papers only for motivation unless they provide numerical model parameters;
 - do not present the tight-binding scan as a direct `T_c` prediction;

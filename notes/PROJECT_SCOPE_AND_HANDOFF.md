@@ -4,6 +4,11 @@
 **Direction:** bilayer nickelate tight-binding superfluid-weight decomposition  
 **Immediate status:** ready for Phase 0 parameter extraction and Phase 1 prototype coding.
 
+**Audit note, 2026-05-13:** this is a handoff document from before Phase 2b.
+The project has advanced through Phase 3f. Current interpretation must use
+`D_phase_twist` as the primary total stiffness and treat band-basis channel
+splits as diagnostics.
+
 ## Short Summary
 
 The five-axis data paper is paused. The new target is a smaller theory project:
@@ -20,8 +25,9 @@ Use the following local files first:
 - `../RESEARCH_PLAN.md`
 - `../models/BILAYER_TWO_ORBITAL_MODEL_SPEC.md`
 - `../references/LITERATURE_AND_PARAMETER_SOURCES.md`
-- `../../archive_sources/arxiv_2604_05994/source/MATBG_superfluid_weight_PRB.tex`
-- `../../working_data/jperp_theory_mining/jperp_extracted_values.csv`
+- `../docs/method_transfer/ARXIV_2604_05994_SUPERFLUID_WEIGHT_METHOD_TRANSFER_TO_NICKELATES.md`
+- `../data_literature/jperp_theory_mining/jperp_extracted_values.csv`
+- `../private_literature/arxiv_2604_05994/source/MATBG_superfluid_weight_PRB.tex`
 
 ## First Concrete Tasks
 
@@ -42,11 +48,13 @@ arXiv:2604.05994 uses a continuum model with a vanishing diamagnetic term. The b
 
 ## Minimal Success Criterion
 
-The first useful result is not a full manuscript. It is one validated plot:
+The original minimal success criterion was one validated plot:
 
 ```text
 D_s,total, D_s,conv, D_s,geom, and geom_fraction versus t_perp_z
 ```
 
 for one literature-anchored bilayer parameter set and at least two pairing channels.
-
+This criterion has been superseded by the Phase 2b convention check and Phase
+3 pressure-path, attribution, filling, crystal-field/interlayer, and `eta_z`
+scans.

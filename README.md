@@ -36,6 +36,14 @@ The current answer from the Phase 3 scans is:
 
 ## Main Results So Far
 
+Current convention:
+
+- The primary total stiffness reported in Phase 3 is `D_phase_twist`, the
+  phase-gradient energy curvature.
+- The `phase1_plus` band-basis current components are retained as diagnostics;
+  they are not yet a calibrated physical decomposition of the phase-twist
+  stiffness.
+
 The key reports are:
 
 - `notes/PHASE2B_CONVENTION_AND_TWIST_REPORT.md`

@@ -4,13 +4,18 @@
 **Status:** complete for first implementation  
 **Project:** bilayer nickelate superfluid-weight decomposition
 
+**Audit note, 2026-05-13:** this is an early implementation-freeze note. The
+final paragraph describes the original planned plot, but Phase 2b later fixed
+the primary total-stiffness convention as `D_phase_twist`. Use Phase 2b and
+Phase 3 notes for current claims.
+
 ## Outputs
 
 - `references/parameter_ledger_v1.csv`
 - `models/model_parameter_sets_v1.json`
 - Local source archive additions:
-  - `../../archive_sources/npj_2026_interlayer_pairing/s41535-026-00849-9.pdf`
-  - `../../archive_sources/prb_2023_two_orbital_tb/PhysRevB.108.214522.pdf`
+  - `private_literature/npj_2026_interlayer_pairing/s41535-026-00849-9.pdf`
+  - `private_literature/prb_2023_two_orbital_tb/PhysRevB.108.214522.pdf`
 
 ## Main Decision
 
@@ -101,10 +106,13 @@ Implement the following sequence:
 
 ## Phase 0 Conclusion
 
-The project is ready for Phase 1. The first plot should be:
+The project was ready for Phase 1. The originally planned first plot was:
 
 ```text
 D_s,total, D_s,conv, D_s,geom, D_s,cross, and geom_fraction versus t_zz_interlayer
 ```
 
 using the `npj2026_25gpa_nn_literature_anchor` model and the weak/strong interlayer controls.
+After Phase 2b, any current version of this figure must use `D_phase_twist` as
+the primary total stiffness and treat `phase1_plus` channel quantities as
+diagnostic.

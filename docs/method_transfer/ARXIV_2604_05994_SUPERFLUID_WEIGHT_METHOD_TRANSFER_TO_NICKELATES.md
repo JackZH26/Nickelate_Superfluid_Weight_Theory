@@ -3,8 +3,13 @@
 **Created:** 2026-05-12  
 **Source paper:** arXiv:2604.05994, *Band-basis decomposition of superfluid weight in magic-angle twisted bilayer graphene: Quantifying geometric and conventional contributions*  
 **Source URL:** https://arxiv.org/abs/2604.05994  
-**Local archive:** `archive_sources/arxiv_2604_05994/`  
-**Related local memo:** `archive_sources/arxiv_2604_05994/nickelates-superfluid-weight-decomposition.md`
+**Local working archive:** `private_literature/arxiv_2604_05994/`
+**Related local memo:** `private_literature/arxiv_2604_05994/nickelates-superfluid-weight-decomposition.md`
+
+**Audit note, 2026-05-13:** this document is a Phase 0 method-transfer note.
+After Phase 2b, the primary lattice stiffness convention is
+`D_phase_twist`; the band-basis `phase1_plus` split is retained only as a
+diagnostic unless explicitly recalibrated.
 
 ## 1. Source Paper Summary
 
@@ -310,4 +315,3 @@ The overlap with the current research direction is real but one level deeper:
 - arXiv:2604.05994 method: provides a way to ask whether that interlayer axis also enhances superfluid stiffness through quantum geometry.
 
 This is a promising theory extension, but it should be framed as a **separate or follow-up project**, not as a replacement for the current data-driven nickelate paper.
-
