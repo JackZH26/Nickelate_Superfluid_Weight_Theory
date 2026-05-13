@@ -28,6 +28,9 @@ Current files:
 - `run_prb2023_multihop_sensitivity.py`: Phase PRB-2 local sensitivity scan
   around the PRB 2023 Table I multihop anchor.
 - `plot_prb2023_multihop_sensitivity.py`: Phase PRB-2 sensitivity figure.
+- `run_prb2023_multihop_robustness.py`: Phase PRB-3 `nk`, offset, `q`, and
+  `Delta0` robustness tests for the PRB 2023 multihop anchor.
+- `plot_prb2023_multihop_robustness.py`: Phase PRB-3 robustness figure.
 
 Planned next files:
 
