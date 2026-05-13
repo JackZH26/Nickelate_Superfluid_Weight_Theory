@@ -1,0 +1,2 @@
+test,kmesh,t,mu,Delta0,Dxx_dia_mean,Dxx_para_raw_mean,Dxx_total_mean,Dxx_known_mean,mean_abs_error,max_abs_error
+oneband_bcs_lattice,256,1.0,-0.5,0.1,0.39151143181619946,0.7830217080958071,5.777682959354213e-07,5.777682960082797e-07,2.0373073269169806e-16,1.9539925233402755e-14

@@ -1,0 +1,6 @@
+test,parameter_set_id,pairing_channel,kmesh,mu,actual_filling_per_site,Delta0,phase_gradient_step,Dxx_phase_twist,delta_from_previous_q
+phase_gradient_step_sensitivity,npj2026_25gpa_nn_literature_anchor,mirror_s_pm,64,-0.3232555986101396,1.500000007128748,0.01,0.02,0.16683080941826134,nan
+phase_gradient_step_sensitivity,npj2026_25gpa_nn_literature_anchor,mirror_s_pm,64,-0.3232555986101396,1.500000007128748,0.01,0.01,0.17286221117185363,0.0060314017535922915
+phase_gradient_step_sensitivity,npj2026_25gpa_nn_literature_anchor,mirror_s_pm,64,-0.3232555986101396,1.500000007128748,0.01,0.005,0.17286388940718211,1.6782353284838791e-06
+phase_gradient_step_sensitivity,npj2026_25gpa_nn_literature_anchor,mirror_s_pm,64,-0.3232555986101396,1.500000007128748,0.01,0.0025,0.17286431109653222,4.2168935010522546e-07
+phase_gradient_step_sensitivity,npj2026_25gpa_nn_literature_anchor,mirror_s_pm,64,-0.3232555986101396,1.500000007128748,0.01,0.00125,0.17286442897557208,1.1787903986260062e-07

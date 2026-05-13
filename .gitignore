@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local full-text/source archives. Keep these local unless redistribution is
+# explicitly cleared.
+private_literature/
+
+# Local scratch outputs.
+scratch/
+tmp/

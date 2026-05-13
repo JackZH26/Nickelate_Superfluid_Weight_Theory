@@ -1,0 +1,217 @@
+{
+  "version": "phase0_v1",
+  "created": "2026-05-12",
+  "project": "bilayer_nickelate_superfluid_weight_decomposition",
+  "basis_default": ["x1", "z1", "x2", "z2"],
+  "orbital_labels": {
+    "x": "Ni d_x2-y2",
+    "z": "Ni d_z2 or d_3z2-r2",
+    "1": "top layer",
+    "2": "bottom layer"
+  },
+  "global_scan_defaults": {
+    "kmesh_initial": 40,
+    "kmesh_qc": [40, 60, 80, 120],
+    "temperature": 0.0,
+    "delta0_eV": 0.01,
+    "pairing_channels": ["mirror_s_pm", "d_x2_y2", "orbital_selective_s"],
+    "eta_z_values": [0.25, 0.5, 1.0, 2.0],
+    "mu_policy": "solve_for_target_filling_when_target_filling_is_given"
+  },
+  "parameter_sets": [
+    {
+      "parameter_set_id": "dimensionless_smoke_test",
+      "status": "implementation_control_not_for_manuscript",
+      "source_id": "model_spec_internal",
+      "units": "dimensionless_tx_equals_1",
+      "hamiltonian_family": "simplified_multihop_bilayer",
+      "target_filling_per_site": null,
+      "tb": {
+        "e_x": 0.0,
+        "e_z": 0.5,
+        "t_x": 1.0,
+        "t_xp": -0.25,
+        "t_xpp": 0.1,
+        "t_z": 0.35,
+        "t_zp": -0.08,
+        "t_zpp": 0.03,
+        "t_xz": 0.25,
+        "t_perp_x": 0.0,
+        "t_perp_xz": 0.0,
+        "t_perp_z": 0.5
+      },
+      "scan": {
+        "t_perp_z_values": [0.0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8],
+        "delta_cf_values": [0.0, 0.25, 0.5, 0.75, 1.0]
+      },
+      "notes": "Numerical smoke test only. Replace with literature anchors for interpretation."
+    },
+    {
+      "parameter_set_id": "npj2026_25gpa_nn_literature_anchor",
+      "status": "primary_first_scan_anchor",
+      "source_id": "npj_2026_interlayer_pairing",
+      "doi": "10.1038/s41535-026-00849-9",
+      "local_archive": "../../archive_sources/npj_2026_interlayer_pairing/s41535-026-00849-9.pdf",
+      "units": "eV",
+      "hamiltonian_family": "nearest_neighbor_bilayer",
+      "target_filling_per_site": 1.5,
+      "tb": {
+        "epsilon_z": 0.0,
+        "epsilon_x": 0.506,
+        "t_xx_nn_x": -0.515,
+        "t_xx_nn_y": -0.515,
+        "t_zz_nn_x": -0.110,
+        "t_zz_nn_y": -0.110,
+        "t_xz_nn_x": 0.243,
+        "t_xz_nn_y": -0.243,
+        "t_xx_interlayer": 0.0,
+        "t_xz_interlayer": 0.0,
+        "t_zz_interlayer": 0.666
+      },
+      "interaction_context": {
+        "U": 3.0,
+        "U_prime": 2.0,
+        "Hund_J": 0.5
+      },
+      "scan": {
+        "t_zz_interlayer_values": [0.0, 0.2, 0.4, 0.603, 0.666, 0.719, 0.85],
+        "epsilon_x_values": [0.35, 0.474, 0.506, 0.551, 0.65]
+      },
+      "notes": "Compact NN anchor. The first Phase 1 calculation should start here."
+    },
+    {
+      "parameter_set_id": "natcomm2024_0gpa_nn_pressure_endpoint",
+      "status": "pressure_endpoint_control",
+      "source_id": "natcomm_2024_structural_spm",
+      "doi": "10.1038/s41467-024-46622-z",
+      "units": "eV",
+      "hamiltonian_family": "nearest_neighbor_bilayer",
+      "target_filling_per_site": 1.5,
+      "tb": {
+        "epsilon_z": 0.0,
+        "epsilon_x": 0.474,
+        "t_xx_nn_x": -0.455,
+        "t_xx_nn_y": -0.455,
+        "t_zz_nn_x": -0.088,
+        "t_zz_nn_y": -0.088,
+        "t_xz_nn_x": 0.208,
+        "t_xz_nn_y": -0.208,
+        "t_xx_interlayer": 0.0,
+        "t_xz_interlayer": 0.0,
+        "t_zz_interlayer": -0.603
+      },
+      "notes": "0 GPa endpoint from a pressure-dependent NN TB model. Use absolute magnitude of t_zz_interlayer in scans if sign convention differs."
+    },
+    {
+      "parameter_set_id": "natcomm2024_50gpa_nn_pressure_endpoint",
+      "status": "pressure_endpoint_control",
+      "source_id": "natcomm_2024_structural_spm",
+      "doi": "10.1038/s41467-024-46622-z",
+      "units": "eV",
+      "hamiltonian_family": "nearest_neighbor_bilayer",
+      "target_filling_per_site": 1.5,
+      "tb": {
+        "epsilon_z": 0.0,
+        "epsilon_x": 0.551,
+        "t_xx_nn_x": -0.559,
+        "t_xx_nn_y": -0.559,
+        "t_zz_nn_x": -0.125,
+        "t_zz_nn_y": -0.125,
+        "t_xz_nn_x": 0.270,
+        "t_xz_nn_y": -0.270,
+        "t_xx_interlayer": 0.0,
+        "t_xz_interlayer": 0.0,
+        "t_zz_interlayer": -0.719
+      },
+      "notes": "50 GPa endpoint from the same pressure-dependent NN TB model."
+    },
+    {
+      "parameter_set_id": "prb2023_tableI_multihop_crosscheck",
+      "status": "secondary_crosscheck",
+      "source_id": "prb_2023_two_orbital_tb",
+      "doi": "10.1103/PhysRevB.108.214522",
+      "local_archive": "../../archive_sources/prb_2023_two_orbital_tb/PhysRevB.108.214522.pdf",
+      "units": "eV",
+      "hamiltonian_family": "multihop_bilayer_tableI",
+      "target_filling_per_unit_cell": 3.0,
+      "tb": {
+        "onsite_x": 10.8735,
+        "onsite_z": 10.5142,
+        "onsite_common_shift_policy": "subtract_onsite_z_or_solve_mu",
+        "t1_xx": -0.4899,
+        "t2_xx": 0.0670,
+        "t3_xx": -0.0600,
+        "t0z_xx": 0.0022,
+        "t1z_xx": 0.0003,
+        "t1_zz": -0.1159,
+        "t2_zz": -0.0109,
+        "t3_zz": -0.0187,
+        "t0z_zz": -0.6363,
+        "t1z_zz": 0.0231,
+        "t1_xz_abs": 0.2420,
+        "t2_xz": 0.0,
+        "t3_xz_abs": 0.0333,
+        "t0z_xz": 0.0,
+        "t1z_xz_abs": 0.0382
+      },
+      "notes": "Use after NN implementation passes QC. Sign convention for xz terms must be encoded carefully."
+    },
+    {
+      "parameter_set_id": "weak_interlayer_control_from_npj2026",
+      "status": "control_not_literature",
+      "source_id": "derived_from_npj_2026_interlayer_pairing",
+      "units": "eV",
+      "hamiltonian_family": "nearest_neighbor_bilayer",
+      "target_filling_per_site": 1.5,
+      "tb": {
+        "epsilon_z": 0.0,
+        "epsilon_x": 0.506,
+        "t_xx_nn_x": -0.515,
+        "t_xx_nn_y": -0.515,
+        "t_zz_nn_x": -0.110,
+        "t_zz_nn_y": -0.110,
+        "t_xz_nn_x": 0.243,
+        "t_xz_nn_y": -0.243,
+        "t_xx_interlayer": 0.0,
+        "t_xz_interlayer": 0.0,
+        "t_zz_interlayer": 0.2
+      },
+      "notes": "Weak-interlayer control to test whether geometric contribution is tied to bilayer hybridization."
+    },
+    {
+      "parameter_set_id": "strong_interlayer_control_from_npj2026",
+      "status": "control_not_literature",
+      "source_id": "derived_from_npj_2026_interlayer_pairing",
+      "units": "eV",
+      "hamiltonian_family": "nearest_neighbor_bilayer",
+      "target_filling_per_site": 1.5,
+      "tb": {
+        "epsilon_z": 0.0,
+        "epsilon_x": 0.506,
+        "t_xx_nn_x": -0.515,
+        "t_xx_nn_y": -0.515,
+        "t_zz_nn_x": -0.110,
+        "t_zz_nn_y": -0.110,
+        "t_xz_nn_x": 0.243,
+        "t_xz_nn_y": -0.243,
+        "t_xx_interlayer": 0.0,
+        "t_xz_interlayer": 0.0,
+        "t_zz_interlayer": 0.85
+      },
+      "notes": "Strong-interlayer control above the 25 GPa anchor to test trend stability."
+    }
+  ],
+  "phase0_decision": {
+    "first_implementation_set": "npj2026_25gpa_nn_literature_anchor",
+    "first_scan_axis": "t_zz_interlayer",
+    "first_validation_controls": [
+      "weak_interlayer_control_from_npj2026",
+      "strong_interlayer_control_from_npj2026",
+      "natcomm2024_0gpa_nn_pressure_endpoint",
+      "natcomm2024_50gpa_nn_pressure_endpoint"
+    ],
+    "deferred_sets": [
+      "prb2023_tableI_multihop_crosscheck"
+    ]
+  }
+}
